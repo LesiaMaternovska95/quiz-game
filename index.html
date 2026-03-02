@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Scoreboard */
+        .scoreboard {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .player-score {
+            background: linear-gradient(145deg, #2d2d44, #1f1f2e);
+            padding: 15px 25px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 2px solid #3d3d5c;
+        }
+
+        .player-score .name {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #a0a0c0;
+        }
+
+        .player-score .score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* Game Table Container */
+        .table-container {
+            max-width: 100%;
+            margin: 0 auto;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        /* Game Table */
+        .game-table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .game-table th {
+            background: linear-gradient(145deg, #4a4a6a, #3a3a5a);
+            padding: 20px 15px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid #5a5a7a;
+        }
+
+        .game-table th.category-header {
+            text-align: left;
+            padding: 15px 20px;
+            min-width: 140px;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        .game-table .empty-cell {
+            background: linear-gradient(145deg, #374151, #1f2937);
+            color: #4b5563;
+            cursor: default;
+        }
+
+        .game-table td {
+            background: linear-gradient(145deg, #2563eb, #1d4ed8);
+            padding: 15px 10px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #3b82f6;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+
+        .game-table td:hover {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .game-table td.used {
+            background: linear-gradient(145deg, #374151, #1f2937);
+            color: #6b7280;
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .game-table td.used:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #2d2d44, #1a1a2e);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 3px solid #4a4a6a;
+        }
+
+        .question-category {
+            color: #a0a0c0;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .question-points {
+            color: #ffd700;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .answer-text {
+            font-size: 1.3rem;
+            color: #4ade80;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(74, 222, 128, 0.1);
+            border-radius: 10px;
+            border: 2px solid #4ade80;
+            display: none;
+        }
+
+        .answer-text.visible {
+            display: block;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-show-answer {
+            background: linear-gradient(145deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .btn-show-answer:hover {
+            background: linear-gradient(145deg, #a78bfa, #8b5cf6);
+            transform: translateY(-2px);
+        }
+
+        .btn-close {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .btn-close:hover {
+            background: linear-gradient(145deg, #f87171, #ef4444);
+            transform: translateY(-2px);
+        }
+
+        .btn-wrong {
+            background: linear-gradient(145deg, #6b7280, #4b5563);
+            color: white;
+        }
+
+        .btn-wrong:hover {
+            background: linear-gradient(145deg, #9ca3af, #6b7280);
+            transform: translateY(-2px);
+        }
+
+        .players-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #4a4a6a;
+        }
+
+        .players-section h3 {
+            margin-bottom: 15px;
+            color: #a0a0c0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .player-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-player {
+            background: linear-gradient(145deg, #10b981, #059669);
+            color: white;
+            min-width: 200px;
+        }
+
+        .btn-player:hover {
+            background: linear-gradient(145deg, #34d399, #10b981);
+            transform: translateY(-2px);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Reset button */
+        .reset-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-reset {
+            background: linear-gradient(145deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: linear-gradient(145deg, #fbbf24, #f59e0b);
+            transform: translateY(-2px);
+        }
+
+        /* Victory Modal */
+        .victory-content {
+            text-align: center;
+        }
+
+        .victory-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .victory-title {
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .winner-announcement {
+            font-size: 1.8rem;
+            color: #4ade80;
+            margin-bottom: 30px;
+        }
+
+        .final-scores {
+            margin-bottom: 30px;
+        }
+
+        .final-score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .final-score-item.winner {
+            background: linear-gradient(145deg, #ffd700, #ffb700);
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+
+        .final-score-name {
+            text-align: left;
+        }
+
+        .final-score-points {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .game-table td {
+                padding: 15px 10px;
+                font-size: 1.2rem;
+            }
+
+            .game-table th {
+                padding: 15px 10px;
+                font-size: 0.9rem;
+            }
+
+            .question-text {
+                font-size: 1.2rem;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Quiz Game</h1>
+
+    <!-- Scoreboard (generated dynamically) -->
+    <div class="scoreboard" id="scoreboard"></div>
+
+    <!-- Game Table (generated dynamically) -->
+    <div class="table-container">
+        <table class="game-table" id="gameTable">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Reset Button -->
+    <div class="reset-section">
+        <button class="btn btn-reset" onclick="resetGame()">🔄 New Game</button>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <div class="question-category" id="modalCategory"></div>
+            <div class="question-points" id="modalPoints"></div>
+            <div class="question-text" id="modalQuestion"></div>
+            <div class="answer-text" id="modalAnswer"></div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-show-answer" id="btnShowAnswer" onclick="showAnswer()">👁 Show Answer</button>
+                <button class="btn btn-wrong" onclick="nobodyAnswered()">❌ Nobody Answered</button>
+                <button class="btn btn-close" onclick="closeModal()">Close</button>
+            </div>
+
+            <div class="players-section">
+                <h3>Who answered correctly?</h3>
+                <div class="player-buttons" id="playerButtons"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal" id="victoryModal">
+        <div class="modal-content victory-content">
+            <div class="victory-icon">🏆</div>
+            <h2 class="victory-title">Winner!</h2>
+            <div class="winner-announcement" id="winnerAnnouncement"></div>
+            <div class="final-scores" id="finalScores"></div>
+            <button class="btn btn-reset" onclick="resetGame()">🔄 Play Again</button>
+        </div>
+    </div>
+
+    <!-- Load config files -->
+    <script src="config/questions.js"></script>
+    <script src="config/players.js"></script>
+
+    <script>
+        // Game state
+        let scores = {};
+        let currentPoints = 0;
+        let currentCell = null;
+        let usedCells = new Set();
+
+        // Sorted questions by difficulty for each category
+        let sortedQuestions = {};
+
+        // Prepare questions - sort by difficulty
+        function prepareQuestions() {
+            const categoryKeys = Object.keys(CATEGORIES);
+            categoryKeys.forEach(category => {
+                // Sort questions by difficulty
+                sortedQuestions[category] = [...CATEGORIES[category].questions]
+                    .sort((a, b) => a.difficulty - b.difficulty);
+            });
+        }
+
+        // Get max number of questions in any category
+        function getMaxQuestions() {
+            return Math.max(...Object.keys(CATEGORIES).map(
+                cat => CATEGORIES[cat].questions.length
+            ));
+        }
+
+        // Initialize scores object from PLAYERS config
+        function initScores() {
+            PLAYERS.forEach(player => {
+                scores[player.id] = 0;
+            });
+        }
+
+        // Generate scoreboard from PLAYERS config
+        function generateScoreboard() {
+            const scoreboard = document.getElementById('scoreboard');
+            scoreboard.innerHTML = PLAYERS.map(player => `
+                <div class="player-score">
+                    <div class="name">${player.name}</div>
+                    <div class="score" id="score-${player.id}">0</div>
+                </div>
+            `).join('');
+        }
+
+        // Generate player buttons in modal from PLAYERS config
+        function generatePlayerButtons() {
+            const container = document.getElementById('playerButtons');
+            container.innerHTML = PLAYERS.map(player => `
+                <button class="btn btn-player" onclick="addPoints('${player.id}')">${player.name}</button>
+            `).join('');
+        }
+
+        // Generate game table from CATEGORIES config (sorted by difficulty)
+        // Categories on the left, questions going right
+        function generateGameTable() {
+            const categoryKeys = Object.keys(CATEGORIES);
+            const maxQuestions = getMaxQuestions();
+
+            // No header needed - categories are in first column
+            const thead = document.getElementById('tableHead');
+            thead.innerHTML = '';
+
+            // Generate body - each row is a category
+            const tbody = document.getElementById('tableBody');
+            let rows = '';
+
+            categoryKeys.forEach(category => {
+                rows += '<tr>';
+                // First cell - category name
+                rows += `<th class="category-header">${CATEGORIES[category].name}</th>`;
+
+                // Question cells going right (sorted by difficulty)
+                for (let colIndex = 0; colIndex < maxQuestions; colIndex++) {
+                    const question = sortedQuestions[category][colIndex];
+                    if (question) {
+                        const points = POINTS_BY_DIFFICULTY[question.difficulty];
+                        rows += `<td data-category="${category}" data-index="${colIndex}" data-points="${points}">${points}</td>`;
+                    } else {
+                        // Empty cell if this category has fewer questions
+                        rows += `<td class="empty-cell">-</td>`;
+                    }
+                }
+                rows += '</tr>';
+            });
+
+            tbody.innerHTML = rows;
+        }
+
+        // Load saved state
+        function loadState() {
+            const savedScores = localStorage.getItem('quizScores');
+            const savedUsed = localStorage.getItem('quizUsedCells');
+
+            if (savedScores) {
+                const loaded = JSON.parse(savedScores);
+                // Only load scores for players that exist in config
+                PLAYERS.forEach(player => {
+                    if (loaded[player.id] !== undefined) {
+                        scores[player.id] = loaded[player.id];
+                    }
+                });
+                updateAllScores();
+
+                // Check if someone already won
+                PLAYERS.forEach(player => {
+                    if (scores[player.id] >= WINNING_SCORE) {
+                        showVictory(player.id);
+                    }
+                });
+            }
+
+            if (savedUsed) {
+                usedCells = new Set(JSON.parse(savedUsed));
+                usedCells.forEach(cellId => {
+                    const cell = document.querySelector(`[data-cell-id="${cellId}"]`);
+                    if (cell) cell.classList.add('used');
+                });
+            }
+        }
+
+        // Save state
+        function saveState() {
+            localStorage.setItem('quizScores', JSON.stringify(scores));
+            localStorage.setItem('quizUsedCells', JSON.stringify([...usedCells]));
+        }
+
+        // Initialize cells with IDs and click handlers
+        function initCells() {
+            document.querySelectorAll('.game-table td').forEach(cell => {
+                if (cell.style.visibility === 'hidden') return;
+
+                const category = cell.dataset.category;
+                const index = cell.dataset.index;
+                cell.dataset.cellId = `${category}-${index}`;
+
+                cell.addEventListener('click', () => openQuestion(cell));
+            });
+        }
+
+        // Open question modal
+        function openQuestion(cell) {
+            if (cell.classList.contains('used')) return;
+
+            const category = cell.dataset.category;
+            const index = parseInt(cell.dataset.index);
+            const points = parseInt(cell.dataset.points);
+
+            // Use sorted questions
+            const questionData = sortedQuestions[category][index];
+
+            document.getElementById('modalCategory').textContent = CATEGORIES[category].name;
+            document.getElementById('modalPoints').textContent = points + ' points';
+            document.getElementById('modalQuestion').textContent = questionData.question;
+            document.getElementById('modalAnswer').textContent = '✓ ' + questionData.answer;
+            document.getElementById('modalAnswer').classList.remove('visible');
+            document.getElementById('btnShowAnswer').style.display = 'inline-block';
+
+            currentPoints = points;
+            currentCell = cell;
+
+            document.getElementById('questionModal').classList.add('active');
+        }
+
+        // Show answer
+        function showAnswer() {
+            document.getElementById('modalAnswer').classList.add('visible');
+            document.getElementById('btnShowAnswer').style.display = 'none';
+        }
+
+        // Winning score threshold
+        const WINNING_SCORE = 500;
+
+        // Add points to player
+        function addPoints(playerId) {
+            scores[playerId] += currentPoints;
+            updateScore(playerId);
+            markCellUsed();
+            closeModal();
+            saveState();
+
+            // Check for winner
+            if (scores[playerId] >= WINNING_SCORE) {
+                showVictory(playerId);
+            }
+        }
+
+        // Show victory screen
+        function showVictory(winnerId) {
+            const winner = PLAYERS.find(p => p.id === winnerId);
+
+            // Set winner announcement
+            document.getElementById('winnerAnnouncement').textContent =
+                `🎉 ${winner.name} wins with ${scores[winnerId]} points! 🎉`;
+
+            // Generate final scores (sorted by score)
+            const sortedPlayers = [...PLAYERS].sort((a, b) => scores[b.id] - scores[a.id]);
+            const scoresHtml = sortedPlayers.map(player => `
+                <div class="final-score-item ${player.id === winnerId ? 'winner' : ''}">
+                    <span class="final-score-name">${player.name}</span>
+                    <span class="final-score-points">${scores[player.id]} pts</span>
+                </div>
+            `).join('');
+
+            document.getElementById('finalScores').innerHTML = scoresHtml;
+
+            // Show victory modal
+            document.getElementById('victoryModal').classList.add('active');
+        }
+
+        // Close victory modal
+        function closeVictoryModal() {
+            document.getElementById('victoryModal').classList.remove('active');
+        }
+
+        // Update score display
+        function updateScore(playerId) {
+            const el = document.getElementById(`score-${playerId}`);
+            if (el) el.textContent = scores[playerId];
+        }
+
+        // Update all scores
+        function updateAllScores() {
+            PLAYERS.forEach(player => updateScore(player.id));
+        }
+
+        // Mark cell as used
+        function markCellUsed() {
+            if (currentCell) {
+                currentCell.classList.add('used');
+                usedCells.add(currentCell.dataset.cellId);
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('questionModal').classList.remove('active');
+            currentCell = null;
+            currentPoints = 0;
+        }
+
+        // Nobody answered correctly
+        function nobodyAnswered() {
+            markCellUsed();
+            saveState();
+            closeModal();
+        }
+
+        // Reset game
+        function resetGame() {
+            // Close victory modal if open
+            document.getElementById('victoryModal').classList.remove('active');
+
+            PLAYERS.forEach(player => {
+                scores[player.id] = 0;
+            });
+            usedCells.clear();
+
+            document.querySelectorAll('.game-table td').forEach(cell => {
+                cell.classList.remove('used');
+            });
+
+            updateAllScores();
+            saveState();
+        }
+
+        // Close modal on outside click
+        document.getElementById('questionModal').addEventListener('click', (e) => {
+            if (e.target.id === 'questionModal') {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize everything
+        prepareQuestions();  // Sort questions by difficulty first
+        initScores();
+        generateScoreboard();
+        generatePlayerButtons();
+        generateGameTable();
+        initCells();
+        loadState();
+    </script>
+</body>
+</html>
