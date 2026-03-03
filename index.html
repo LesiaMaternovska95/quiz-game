@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +28,7 @@
             text-align: center;
             margin-bottom: 20px;
             font-size: 2.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         /* Scoreboard */
@@ -45,7 +46,7 @@
             border-radius: 15px;
             text-align: center;
             min-width: 200px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
             border: 2px solid #3d3d5c;
         }
 
@@ -73,7 +74,7 @@
         .game-table {
             margin: 0 auto;
             border-collapse: collapse;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             border-radius: 10px;
             overflow: hidden;
         }
@@ -110,7 +111,7 @@
             cursor: pointer;
             border: 2px solid #3b82f6;
             transition: all 0.3s ease;
-            min-width: 100px;
+            min-width: 80px;
         }
 
         .game-table td:hover {
@@ -140,7 +141,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.8);
             justify-content: center;
             align-items: center;
             z-index: 1000;
@@ -157,7 +158,7 @@
             max-width: 700px;
             width: 90%;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
             border: 3px solid #4a4a6a;
         }
 
@@ -230,6 +231,7 @@
         .btn-wrong {
             background: linear-gradient(145deg, #6b7280, #4b5563);
             color: white;
+            min-width: 250px;
         }
 
         .btn-wrong:hover {
@@ -241,6 +243,11 @@
             margin-top: 30px;
             padding-top: 20px;
             border-top: 2px solid #4a4a6a;
+            display: none;
+        }
+
+        .players-section.visible {
+            display: block;
         }
 
         .players-section h3 {
@@ -256,12 +263,13 @@
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+
         }
 
         .btn-player {
             background: linear-gradient(145deg, #10b981, #059669);
             color: white;
-            min-width: 200px;
+            min-width: 250px;
         }
 
         .btn-player:hover {
@@ -304,15 +312,22 @@
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
         }
 
         .victory-title {
             font-size: 2.5rem;
             color: #ffd700;
             margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         .winner-announcement {
@@ -330,7 +345,7 @@
             justify-content: space-between;
             padding: 10px 20px;
             margin: 5px 0;
-            background: rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
         }
 
@@ -347,6 +362,101 @@
         .final-score-points {
             text-align: right;
             font-weight: bold;
+        }
+
+        /* Players Management Modal */
+        .players-modal-content {
+            max-width: 500px;
+        }
+
+        .players-modal-content h2 {
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+
+        .player-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .player-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .player-item input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #4a4a6a;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .player-item input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn-delete-player {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-delete-player:hover {
+            background: linear-gradient(145deg, #f87171, #ef4444);
+            transform: scale(1.1);
+        }
+
+        .btn-add-player {
+            background: linear-gradient(145deg, #10b981, #059669);
+            color: white;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .btn-add-player:hover {
+            background: linear-gradient(145deg, #34d399, #10b981);
+        }
+
+        .btn-save-players {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .btn-save-players:hover {
+            background: linear-gradient(145deg, #60a5fa, #3b82f6);
+        }
+
+        .btn-settings {
+            background: linear-gradient(145deg, #6366f1, #4f46e5);
+            color: white;
+        }
+
+        .btn-settings:hover {
+            background: linear-gradient(145deg, #818cf8, #6366f1);
+            transform: translateY(-2px);
+        }
+
+        .buttons-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
         /* Responsive */
@@ -371,6 +481,7 @@
         }
     </style>
 </head>
+
 <body>
     <h1>🎯 Quiz Game</h1>
 
@@ -385,9 +496,25 @@
         </table>
     </div>
 
-    <!-- Reset Button -->
+    <!-- Buttons Row -->
     <div class="reset-section">
-        <button class="btn btn-reset" onclick="resetGame()">🔄 New Game</button>
+        <div class="buttons-row">
+            <button class="btn btn-reset" onclick="resetGame()">🔄 New Game</button>
+            <button class="btn btn-settings" onclick="openPlayersModal()">👥 Players</button>
+        </div>
+    </div>
+
+    <!-- Players Management Modal -->
+    <div class="modal" id="playersModal">
+        <div class="modal-content players-modal-content">
+            <h2>👥 Manage Players</h2>
+            <div class="player-list" id="playerList"></div>
+            <button class="btn btn-add-player" onclick="addNewPlayer()">+ Add Player</button>
+            <div class="modal-buttons">
+                <button class="btn btn-save-players" onclick="savePlayers()">💾 Save</button>
+                <button class="btn btn-close" onclick="closePlayersModal()">Cancel</button>
+            </div>
+        </div>
     </div>
 
     <!-- Modal -->
@@ -400,11 +527,10 @@
 
             <div class="modal-buttons">
                 <button class="btn btn-show-answer" id="btnShowAnswer" onclick="showAnswer()">👁 Show Answer</button>
-                <button class="btn btn-wrong" onclick="nobodyAnswered()">❌ Nobody Answered</button>
                 <button class="btn btn-close" onclick="closeModal()">Close</button>
             </div>
 
-            <div class="players-section">
+            <div class="players-section" id="playersSection">
                 <h3>Who answered correctly?</h3>
                 <div class="player-buttons" id="playerButtons"></div>
             </div>
@@ -433,37 +559,87 @@
         let currentCell = null;
         let usedCells = new Set();
 
-        // Sorted questions by difficulty for each category
-        let sortedQuestions = {};
+        // Players list (loaded from localStorage or default from config)
+        let players = [];
 
-        // Prepare questions - sort by difficulty
+        // Selected questions for current game (15 per category, one per difficulty)
+        let gameQuestions = {};
+
+        // Load players from localStorage or use defaults
+        function loadPlayers() {
+            const savedPlayers = localStorage.getItem('quizPlayers');
+            if (savedPlayers) {
+                players = JSON.parse(savedPlayers);
+            } else {
+                players = [...PLAYERS]; // Copy from config
+            }
+        }
+
+        // Prepare questions - select 15 random questions per category (one per difficulty level)
         function prepareQuestions() {
+            // Try to load saved game questions first
+            const savedQuestions = localStorage.getItem('quizGameQuestions');
+            if (savedQuestions) {
+                gameQuestions = JSON.parse(savedQuestions);
+                // Verify saved questions are still valid (categories exist)
+                const categoryKeys = Object.keys(CATEGORIES);
+                const savedCategories = Object.keys(gameQuestions);
+                if (categoryKeys.every(cat => savedCategories.includes(cat))) {
+                    return; // Use saved questions
+                }
+            }
+
+            // Generate new random questions for each category
+            generateNewQuestions();
+        }
+
+        // Generate new random questions for a new game
+        function generateNewQuestions() {
             const categoryKeys = Object.keys(CATEGORIES);
+
             categoryKeys.forEach(category => {
-                // Sort questions by difficulty
-                sortedQuestions[category] = [...CATEGORIES[category].questions]
-                    .sort((a, b) => a.difficulty - b.difficulty);
+                const allQuestions = CATEGORIES[category].questions;
+
+                // Group questions by difficulty
+                const questionsByDifficulty = {};
+                for (let d = 1; d <= 15; d++) {
+                    questionsByDifficulty[d] = allQuestions.filter(q => q.difficulty === d);
+                }
+
+                // Select one random question from each difficulty level
+                const selectedQuestions = [];
+                for (let d = 1; d <= 15; d++) {
+                    const questionsAtLevel = questionsByDifficulty[d];
+                    if (questionsAtLevel && questionsAtLevel.length > 0) {
+                        const randomIndex = Math.floor(Math.random() * questionsAtLevel.length);
+                        selectedQuestions.push(questionsAtLevel[randomIndex]);
+                    }
+                }
+
+                // Sort by difficulty (should already be, but ensure)
+                gameQuestions[category] = selectedQuestions.sort((a, b) => a.difficulty - b.difficulty);
             });
+
+            // Save selected questions to localStorage
+            localStorage.setItem('quizGameQuestions', JSON.stringify(gameQuestions));
         }
 
-        // Get max number of questions in any category
+        // Get max number of questions per category (always 15 - one per difficulty level)
         function getMaxQuestions() {
-            return Math.max(...Object.keys(CATEGORIES).map(
-                cat => CATEGORIES[cat].questions.length
-            ));
+            return 15;
         }
 
-        // Initialize scores object from PLAYERS config
+        // Initialize scores object from players list
         function initScores() {
-            PLAYERS.forEach(player => {
+            players.forEach(player => {
                 scores[player.id] = 0;
             });
         }
 
-        // Generate scoreboard from PLAYERS config
+        // Generate scoreboard from players list
         function generateScoreboard() {
             const scoreboard = document.getElementById('scoreboard');
-            scoreboard.innerHTML = PLAYERS.map(player => `
+            scoreboard.innerHTML = players.map(player => `
                 <div class="player-score">
                     <div class="name">${player.name}</div>
                     <div class="score" id="score-${player.id}">0</div>
@@ -471,12 +647,16 @@
             `).join('');
         }
 
-        // Generate player buttons in modal from PLAYERS config
+        // Generate player buttons in modal from players list
         function generatePlayerButtons() {
             const container = document.getElementById('playerButtons');
-            container.innerHTML = PLAYERS.map(player => `
+            const playerBtns = players.map(player => `
                 <button class="btn btn-player" onclick="addPoints('${player.id}')">${player.name}</button>
             `).join('');
+            // Add "Nobody answered" button at the end
+            container.innerHTML = playerBtns + `
+                <button class="btn btn-wrong" onclick="nobodyAnswered()">❌ Nobody Answered</button>
+            `;
         }
 
         // Generate game table from CATEGORIES config (sorted by difficulty)
@@ -500,7 +680,7 @@
 
                 // Question cells going right (sorted by difficulty)
                 for (let colIndex = 0; colIndex < maxQuestions; colIndex++) {
-                    const question = sortedQuestions[category][colIndex];
+                    const question = gameQuestions[category][colIndex];
                     if (question) {
                         const points = POINTS_BY_DIFFICULTY[question.difficulty];
                         rows += `<td data-category="${category}" data-index="${colIndex}" data-points="${points}">${points}</td>`;
@@ -522,8 +702,8 @@
 
             if (savedScores) {
                 const loaded = JSON.parse(savedScores);
-                // Only load scores for players that exist in config
-                PLAYERS.forEach(player => {
+                // Only load scores for players that exist
+                players.forEach(player => {
                     if (loaded[player.id] !== undefined) {
                         scores[player.id] = loaded[player.id];
                     }
@@ -531,7 +711,7 @@
                 updateAllScores();
 
                 // Check if someone already won
-                PLAYERS.forEach(player => {
+                players.forEach(player => {
                     if (scores[player.id] >= WINNING_SCORE) {
                         showVictory(player.id);
                     }
@@ -574,8 +754,8 @@
             const index = parseInt(cell.dataset.index);
             const points = parseInt(cell.dataset.points);
 
-            // Use sorted questions
-            const questionData = sortedQuestions[category][index];
+            // Use game questions (random selection for this game)
+            const questionData = gameQuestions[category][index];
 
             document.getElementById('modalCategory').textContent = CATEGORIES[category].name;
             document.getElementById('modalPoints').textContent = points + ' points';
@@ -583,6 +763,7 @@
             document.getElementById('modalAnswer').textContent = '✓ ' + questionData.answer;
             document.getElementById('modalAnswer').classList.remove('visible');
             document.getElementById('btnShowAnswer').style.display = 'inline-block';
+            document.getElementById('playersSection').classList.remove('visible');
 
             currentPoints = points;
             currentCell = cell;
@@ -594,6 +775,7 @@
         function showAnswer() {
             document.getElementById('modalAnswer').classList.add('visible');
             document.getElementById('btnShowAnswer').style.display = 'none';
+            document.getElementById('playersSection').classList.add('visible');
         }
 
         // Winning score threshold
@@ -615,14 +797,14 @@
 
         // Show victory screen
         function showVictory(winnerId) {
-            const winner = PLAYERS.find(p => p.id === winnerId);
+            const winner = players.find(p => p.id === winnerId);
 
             // Set winner announcement
             document.getElementById('winnerAnnouncement').textContent =
                 `🎉 ${winner.name} wins with ${scores[winnerId]} points! 🎉`;
 
             // Generate final scores (sorted by score)
-            const sortedPlayers = [...PLAYERS].sort((a, b) => scores[b.id] - scores[a.id]);
+            const sortedPlayers = [...players].sort((a, b) => scores[b.id] - scores[a.id]);
             const scoresHtml = sortedPlayers.map(player => `
                 <div class="final-score-item ${player.id === winnerId ? 'winner' : ''}">
                     <span class="final-score-name">${player.name}</span>
@@ -649,7 +831,7 @@
 
         // Update all scores
         function updateAllScores() {
-            PLAYERS.forEach(player => updateScore(player.id));
+            players.forEach(player => updateScore(player.id));
         }
 
         // Mark cell as used
@@ -679,14 +861,17 @@
             // Close victory modal if open
             document.getElementById('victoryModal').classList.remove('active');
 
-            PLAYERS.forEach(player => {
+            players.forEach(player => {
                 scores[player.id] = 0;
             });
             usedCells.clear();
 
-            document.querySelectorAll('.game-table td').forEach(cell => {
-                cell.classList.remove('used');
-            });
+            // Generate new random questions for new game
+            generateNewQuestions();
+
+            // Rebuild the game table with new questions
+            generateGameTable();
+            initCells();
 
             updateAllScores();
             saveState();
@@ -703,11 +888,108 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal();
+                closePlayersModal();
             }
         });
 
-        // Initialize everything
-        prepareQuestions();  // Sort questions by difficulty first
+        // ==========================================
+        // PLAYERS MANAGEMENT
+        // ==========================================
+
+        // Temporary players list for editing
+        let tempPlayers = [];
+
+        // Open players management modal
+        function openPlayersModal() {
+            tempPlayers = JSON.parse(JSON.stringify(players)); // Deep copy
+            renderPlayerList();
+            document.getElementById('playersModal').classList.add('active');
+        }
+
+        // Close players management modal
+        function closePlayersModal() {
+            document.getElementById('playersModal').classList.remove('active');
+        }
+
+        // Render player list in modal
+        function renderPlayerList() {
+            const container = document.getElementById('playerList');
+            container.innerHTML = tempPlayers.map((player, index) => `
+                <div class="player-item">
+                    <input type="text" value="${player.name}"
+                           onchange="updatePlayerName(${index}, this.value)"
+                           placeholder="Player name">
+                    <button class="btn-delete-player" onclick="deletePlayer(${index})"
+                            title="Delete player">🗑️</button>
+                </div>
+            `).join('');
+        }
+
+        // Update player name
+        function updatePlayerName(index, newName) {
+            tempPlayers[index].name = newName;
+        }
+
+        // Add new player
+        function addNewPlayer() {
+            const newId = 'player_' + Date.now();
+            tempPlayers.push({ id: newId, name: 'New Player' });
+            renderPlayerList();
+            // Focus on the new input
+            const inputs = document.querySelectorAll('#playerList input');
+            if (inputs.length > 0) {
+                inputs[inputs.length - 1].focus();
+                inputs[inputs.length - 1].select();
+            }
+        }
+
+        // Delete player
+        function deletePlayer(index) {
+            if (tempPlayers.length <= 1) {
+                alert('You need at least one player!');
+                return;
+            }
+            tempPlayers.splice(index, 1);
+            renderPlayerList();
+        }
+
+        // Save players and restart game
+        function savePlayers() {
+            // Validate - no empty names
+            for (let p of tempPlayers) {
+                if (!p.name.trim()) {
+                    alert('Player names cannot be empty!');
+                    return;
+                }
+            }
+
+            // Update players list
+            players = tempPlayers;
+            localStorage.setItem('quizPlayers', JSON.stringify(players));
+
+            // Restart game with new players
+            closePlayersModal();
+            scores = {};
+            usedCells.clear();
+            initScores();
+            generateScoreboard();
+            generatePlayerButtons();
+            updateAllScores();
+            saveState();
+        }
+
+        // Close players modal on outside click
+        document.getElementById('playersModal').addEventListener('click', (e) => {
+            if (e.target.id === 'playersModal') {
+                closePlayersModal();
+            }
+        });
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        loadPlayers();           // Load players first
+        prepareQuestions();      // Prepare random questions
         initScores();
         generateScoreboard();
         generatePlayerButtons();
@@ -716,4 +998,5 @@
         loadState();
     </script>
 </body>
+
 </html>

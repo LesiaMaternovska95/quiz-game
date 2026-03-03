@@ -6,10 +6,10 @@
 // ==========================================
 
 const PLAYERS = [
-    { id: "lesia", name: "Lesia Maternovska" },
+    { id: "kateryna", name: "Kateryna" },
     { id: "aleksey", name: "Aleksey Popovtsev" },
     { id: "mary", name: "Mary Mary" },
-    { id: "kateryna", name: "Kateryna" }
+    { id: "lesia", name: "Lesia Maternovska" },
 ];
 
 // ==========================================
